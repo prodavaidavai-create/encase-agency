@@ -22,7 +22,7 @@
     html, body { height: 100%; }
     body { min-height: 100svh; background: #050202; color: #fff; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     .er { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
-    .er-bg { position: absolute; inset: 0; background: url("assets/fon-desktop.jpg?v=2") center 56% / cover no-repeat; transform: scale(1.08); animation: er-bg 2.4s var(--ease) forwards; }
+    .er-bg { position: absolute; inset: 0; background: url("assets/fon-desktop.jpg?v=3") center 56% / cover no-repeat; transform: scale(1.08); animation: er-bg 2.4s var(--ease) forwards; }
     .er-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,2,2,.35), rgba(5,2,2,0) 40%, rgba(5,2,2,.55)); }
     @keyframes er-bg { to { transform: scale(1); } }
     .er-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 22px 22px 0; }
@@ -55,7 +55,7 @@
     @keyframes er-rise { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
     @keyframes er-fade { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
     @media (max-width: 767px) {
-      .er-bg { background-image: url("assets/fon-mobile.jpg?v=2"); background-position: center 62%; }
+      .er-bg { background-image: url("assets/fon-mobile.jpg?v=3"); background-position: center 62%; }
       .er-head { padding: 18px 14px 0; }
       .er-lang button { font-size: 11px; }
       .er-main { padding: 24px 14px 40px; }

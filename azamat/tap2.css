@@ -1,0 +1,63 @@
+/* ENCASE · электронная визитка, вторая серия (v6–v9) на основе варианта Haus из Figma (кадр «Таплинк v5 Haus»).
+   Общая сетка: роль, крупное имя, строки контактов со стрелками, строка о студии, белая кнопка. */
+@font-face { font-family: "Bounded"; src: url("../assets/fonts/Bounded-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root { --or: #ff6816; --red: #cc280c; --bg: #0b0b0b; --line: rgba(255,255,255,.14); --gx: 0; --gy: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body { min-height: 100svh; color: #fff; background: var(--bg); font-family: "Inter", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { position: relative; z-index: 2; max-width: 460px; min-height: 100svh; margin: 0 auto; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.top { display: flex; justify-content: flex-end; height: 24px; }
+.lang { display: flex; gap: 10px; }
+.lang button { border: 0; background: none; color: #fff; opacity: .28; cursor: pointer; font: 500 11px/1 "Bounded", sans-serif; letter-spacing: .04em; padding: 4px 0; }
+.lang button.is-on { opacity: .6; }
+.role { margin-top: 34px; font: 500 11px/1.25 "Inter", sans-serif; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.nm { margin-top: 14px; font: 200 46px/.98 "Bounded", sans-serif; letter-spacing: -.06em; text-transform: uppercase; }
+.nm span { display: block; padding-right: .06em; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-image: linear-gradient(90deg, #fff, #fff 40%, #8c8c8c); }
+.nm .l1 { text-align: right; }
+.rows { margin-top: 48px; border-top: 1px solid var(--line); }
+.row { display: flex; align-items: center; height: 54px; border-bottom: 1px solid var(--line); }
+.row .k { width: 64px; flex: none; font: 500 13px/1 "Inter", sans-serif; letter-spacing: .01em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.row .v { font: 400 11px/1 "Bounded", sans-serif; }
+.row svg { width: 13px; height: 13px; margin-left: 4px; flex: none; }
+.stat { margin-top: auto; padding-top: 40px; text-align: center; font: 400 11px/18px "Inter", sans-serif; color: rgba(255,255,255,.9); }
+.save { display: flex; align-items: center; justify-content: center; height: 57px; margin-top: 24px; border-radius: 100px; background: #fff; color: #000; font: 600 13px/1 "Bounded", sans-serif; transition: transform .3s; }
+.save:active { transform: scale(.98); }
+.foot { margin-top: 12px; text-align: center; font: 400 11px/1 "Inter", sans-serif; color: rgba(255,255,255,.35); }
+.max-off { display: none !important; }
+
+/* перелив «как фольга на обороте визитки»: градиент чёрный → красный → оранжевый, сдвигается от наклона телефона */
+.foil { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; color: transparent;
+  background-image: linear-gradient(100deg, #2a0402 0%, #7a0d06 14%, #cc280c 26%, #ff6816 38%, #ffc06a 46%, #ff6816 54%, #cc280c 66%, #5a0a05 80%, #2a0402 100%) !important;
+  background-size: 320% 100% !important; background-position: calc(50% + var(--gx) * 48%) 0 !important; }
+
+/* ===== v6 — Haus: точная сетка из Figma, перелив только в имени ===== */
+.v6 .nm span { background-image: linear-gradient(100deg, #8c8c8c 0%, #fff 30%, #fff 55%, #ff6816 72%, #8c8c8c 100%); background-size: 260% 100%; background-position: calc(50% + var(--gx) * 40%) 0; }
+
+/* ===== v7 — Foil: всё, что на визитке тиснится фольгой, здесь переливается оранжевым ===== */
+.v7 .save { background: linear-gradient(100deg, #cc280c, #ff6816 40%, #ffc06a 50%, #ff6816 60%, #cc280c); background-size: 300% 100%; background-position: calc(50% + var(--gx) * 45%) 0; color: #0b0b0b; }
+
+/* ===== v8 — Glow: снизу свечение первого экрана (как лицо визитки) ===== */
+.v8 .glow { position: fixed; left: 50%; bottom: 0; width: 900px; height: 62svh; margin-left: -450px; z-index: 0; pointer-events: none;
+  background: radial-gradient(50% 78% at 50% 100%, #ffe6a0 0%, #ffb347 14%, #ff6816 30%, #cc280c 48%, #5a0a05 66%, rgba(11,11,11,0) 86%);
+  transform: translateX(calc(var(--gx) * 18px)); }
+.v8 .glow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(11,11,11,0) 55%, rgba(11,11,11,.0)); }
+.v8 .stat { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.v8 .foot { color: rgba(0,0,0,.55); }
+
+/* ===== v9 — Card: сверху сама визитка в 3D, по нажатию переворачивается ===== */
+.v9 .stage { margin-top: 18px; perspective: 1200px; }
+.v9 .card3 { position: relative; aspect-ratio: 90 / 50; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.22,1,.36,1); cursor: pointer;
+  transform: rotateY(calc(var(--flip, 0) * 180deg + var(--gx) * 14deg)) rotateX(calc(var(--gy) * -10deg)); }
+.v9 .card3 .f { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.55); }
+.v9 .card3 .front { background: #050202 url("card-front.webp") center / cover; }
+.v9 .card3 .back { transform: rotateY(180deg); background: #0b0b0b; border: .5px solid rgba(255,255,255,.08); }
+/* оборот визитки: те же позиции, что в макете 1080×600 (в процентах) */
+.v9 .back p { position: absolute; font: 400 1.6cqw/1.2 "Inter", sans-serif; text-transform: uppercase; white-space: nowrap; }
+.v9 .back .bd { font-family: "Bounded", sans-serif; font-weight: 200; }
+.v9 .card3 { container-type: inline-size; }
+.v9 .back p { font-size: 2.037cqw; }
+.v9 .hint { margin-top: 10px; text-align: center; font: 400 11px/1 "Inter", sans-serif; color: rgba(255,255,255,.35); }
+.v9 .role { margin-top: 30px; }
+.v9 .nm { font-size: 38px; }
+.v9 .rows { margin-top: 30px; }
