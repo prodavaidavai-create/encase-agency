@@ -1,0 +1,12 @@
+/* ENCASE · кейс LABIT (макет 1719:19398). Основа — case.css + liquid.css (блок «О проекте» и чёрный лист с наклоном). */
+body.lb .cx-hero { background: #02040a; }
+body.lb .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.lb .cx-hero-r { left: calc(1030 * var(--u)); width: calc(377 * var(--u)); }
+body.lb .lq-site { left: calc(505 * var(--u)); top: calc(197 * var(--u)); width: calc(890 * var(--u)); }
+body.lb .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (max-width: 767px) {
+  body.lb .cx-hero-r { left: auto; width: auto; }
+  body.lb .cx-hero-pic img { left: calc(-300 * var(--u)); width: calc(900 * var(--u)); }
+  body.lb .lq-site { width: auto; }
+  body.lb .lq-sheet { padding-top: 10px; }
+}

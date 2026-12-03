@@ -1,0 +1,30 @@
+/* ENCASE · плашка cookie (тексты как на encase-agency.ru), кнопки — текстом со стрелкой. Логика — cookie.js */
+@font-face { font-family: "Bounded"; src: url("assets/fonts/Bounded-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+.cookie-banner {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10000;
+  width: min(384px, calc(100vw - 48px)); padding: 20px 20px 22px; border-radius: 16px;
+  background: #1c1a19; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+  color: #fff; font: 400 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner__close {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; opacity: .6; transition: opacity .15s ease;
+}
+.cookie-banner__close:hover { opacity: 1; }
+.cookie-banner__text { margin: 0 28px 16px 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.cookie-banner__text a { color: #fff; text-decoration: underline; }
+.cookie-banner__actions { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+/* кнопки — текстом со стрелкой, как ссылки на главной: «Принять все» — оранжевая стрелка, «Только необходимые» — белая */
+.cookie-banner__btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
+  font: 500 13px/19px "Bounded", "Inter", sans-serif; letter-spacing: -.03em;
+}
+.cookie-banner__btn i { width: 13px; height: 19px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 26' fill='none' stroke='%23FF6816' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5 13 4.5M6.6 4.5H13v6.4'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+.cookie-banner__btn--secondary i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 26' fill='none' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5 13 4.5M6.6 4.5H13v6.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cookie-banner__btn:hover i { transform: translate(2px, -2px); }
+.cookie-banner__btn--primary:hover { color: #ff6816; }
+.cookie-banner__btn--secondary { color: rgba(255, 255, 255, .7); }
+.cookie-banner__btn--secondary:hover { color: #fff; }
+.cookie-banner__btn:focus-visible, .cookie-banner__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 480px) { .cookie-banner { left: 12px; right: 12px; bottom: 12px; width: auto; } }

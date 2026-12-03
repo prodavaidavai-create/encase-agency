@@ -1,0 +1,15 @@
+/* ENCASE · кейс badzoev. (макет 1772:15999). Основа — case.css + liquid.css. */
+body.bz .cx-hero { background: #010101; }
+body.bz .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.bz .lq-about h2 { white-space: nowrap; }
+body.bz .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (min-width: 768px) {
+  body.bz .lq-site { left: calc(559 * var(--u)); top: calc(210 * var(--u)); width: calc(845 * var(--u)); }
+}
+@media (max-width: 767px) {
+  body.bz .cx-hero-pic img { left: calc(-330 * var(--u)); width: calc(1000 * var(--u)); }
+  body.bz .lq-sheet { padding-top: 10px; }
+}
+/* описание длиннее, чем у других кейсов — блок выше, чтобы чёрный лист не наезжал на текст */
+@media (min-width: 768px) { body.bz .lq-about { height: calc(1190 * var(--u)); } }
+@media (max-width: 767px) { body.bz .cx-title { font-size: calc(28 * var(--u)); } }

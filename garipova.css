@@ -1,0 +1,15 @@
+/* ENCASE · кейс garipova.biz (макет 1743:2529). Основа — case.css + liquid.css. */
+body.gp .cx-hero { background: #0b0100; }
+body.gp .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.gp .lq-about h2 { white-space: nowrap; }
+body.gp .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (min-width: 768px) {
+  body.gp .lq-site { left: calc(485 * var(--u)); top: calc(203 * var(--u)); width: calc(911 * var(--u)); }
+}
+@media (max-width: 767px) {
+  body.gp .cx-hero-pic img { left: calc(-330 * var(--u)); width: calc(1000 * var(--u)); }
+  body.gp .lq-sheet { padding-top: 10px; }
+}
+/* описание длиннее, чем у других кейсов — блок выше, чтобы чёрный лист не наезжал на текст */
+@media (min-width: 768px) { body.gp .lq-about { height: calc(1190 * var(--u)); } }
+@media (max-width: 767px) { body.gp .cx-title { font-size: calc(28 * var(--u)); } }

@@ -1,0 +1,13 @@
+/* ENCASE · кейс Mirage / Oasis (макет 1741:2417). Основа — case.css + liquid.css. Первый экран светлый — текст тёмный */
+body.mg .cx-hero { background: #e9e7e5; }
+body.mg .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.mg .cx-hero-d { color: #0a0a0a; }
+body.mg .lq-about h2 { white-space: nowrap; }
+@media (min-width: 768px) {
+  body.mg .lq-site { left: calc(551 * var(--u)); top: calc(186 * var(--u)); width: calc(845 * var(--u)); }
+}
+@media (max-width: 767px) {
+  body.mg .cx-hero { background: #dcd9d6; }
+  body.mg .cx-hero-pic img { left: calc(-280 * var(--u)); width: calc(950 * var(--u)); }
+  body.mg .cx-title { font-size: calc(30 * var(--u)); }
+}

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /400.html
+Disallow: /403.html
+Disallow: /404.html
+Disallow: /500.html
+Disallow: /502.html
+Disallow: /503.html
+
+Sitemap: https://encase-agency.ru/sitemap.xml

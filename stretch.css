@@ -1,0 +1,13 @@
+/* ENCASE · кейс Stretch On (макет 1743:11418). Основа — case.css + liquid.css. Первый экран светлый — текст тёмный */
+body.st .cx-hero { background: #e6e9ee; }
+body.st .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.st .cx-hero-d { color: #0a0a0a; }
+body.st .lq-about h2 { white-space: nowrap; }
+body.st .lq-about { height: calc(1190 * var(--u)); }
+body.st .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (min-width: 768px) { body.st .lq-site { left: calc(602 * var(--u)); top: calc(248 * var(--u)); width: calc(794 * var(--u)); } }
+@media (max-width: 767px) {
+  body.st .lq-about { height: auto; }
+  body.st .cx-hero-pic img { left: calc(-300 * var(--u)); width: calc(950 * var(--u)); }
+  body.st .lq-sheet { padding-top: 10px; }
+}

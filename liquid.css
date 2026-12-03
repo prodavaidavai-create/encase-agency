@@ -1,0 +1,69 @@
+/* ENCASE · кейс Liquid Mining (макет 1719:19487, десктоп 1440). Основа — case.css.
+   Чёрный лист с галереей наезжает на блок «О проекте» под наклоном и выпрямляется по скроллу — как белые листы на главной. */
+
+/* ---------- первый экран ---------- */
+body.lq .cx-hero { background: #020202; }
+body.lq .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+/* ---------- 01 о проекте ---------- */
+.lq-about { position: relative; height: calc(1062 * var(--u)); background: #fff; }
+.lq-about .cx-h { position: absolute; left: calc(293 * var(--u)); top: calc(57 * var(--u)); width: calc(440 * var(--u)); }
+.lq-about .cx-d { position: absolute; left: calc(293 * var(--u)); top: calc(781 * var(--u)); width: calc(457 * var(--u)); }
+.lq-site { position: absolute; left: calc(559 * var(--u)); top: calc(210 * var(--u)); width: calc(845 * var(--u)); margin: 0; }
+.lq-site img { width: 100%; height: auto; }
+
+/* ---------- чёрный лист с галереей ---------- */
+.lq-gal { position: relative; z-index: 2; margin-top: calc(-150 * var(--u)); }
+.lq-sheet { background: #000; color: #fff; border-radius: calc(35 * var(--u)) calc(35 * var(--u)) 0 0; padding-top: calc(110 * var(--u));
+  transform-origin: 50% 0; will-change: transform; }
+.lq-grid { margin: 0; }
+.lq-grid img { width: 100%; height: auto; }
+.lq-soon { padding: calc(130 * var(--u)) 22px calc(190 * var(--u)); text-align: center; }
+.lq-soon h2 { font: 300 calc(38 * var(--u))/1.05 "Bounded", sans-serif; letter-spacing: -.06em; text-transform: uppercase; color: #fff; }
+.lq-soon p { margin-top: calc(22 * var(--u)); font: 400 max(13px, calc(15 * var(--u)))/1.333 "Inter", sans-serif; color: #fff; }
+
+/* наклон −5.73° → ровно, пока верх листа идёт от низа экрана к верху (ведёт браузер по скроллу; без поддержки — liquid.js) */
+@supports (animation-timeline: view()) {
+  .lq-sheet { animation: lq-sheet linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+@keyframes lq-sheet {
+  from { transform: rotate(-5.73deg) scale(.905); animation-timing-function: ease-in-out; }
+  to { transform: none; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 767px) {
+  body.lq .cx-hero-pic { height: calc(470 * var(--u)); margin-top: 24px; background: none; }
+  body.lq .cx-hero-pic img { position: absolute; left: calc(-520 * var(--u)); top: 0; bottom: auto; width: calc(1100 * var(--u)); height: auto; aspect-ratio: 1440 / 900; object-fit: cover; }
+
+  .lq-about { height: auto; padding: 48px 14px 160px; }
+  .lq-about .cx-by { display: none; }
+  .lq-about .cx-h, .lq-about .cx-d, .lq-site { position: static; width: auto; }
+  .lq-site { margin-top: 24px; }
+  .lq-about .cx-d { margin-top: 20px; }
+
+  .lq-gal { margin-top: -110px; }
+  .lq-sheet { border-radius: 26px 26px 0 0; padding-top: 40px; }
+  .lq-grid { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .lq-grid::-webkit-scrollbar { display: none; }
+  .lq-grid img { width: 900px; max-width: none; }
+  .lq-soon { padding: 64px 14px 96px; }
+  .lq-soon h2 { font-size: 26px; }
+  .lq-soon p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .lq-sheet { animation: none; transform: none; } }
+
+/* ===== первый экран 1 в 1 как в Фигме 1707:2106 (картинка 1440 × 900 целиком, без обрезки на десктопе); на втором экране — видео сайта ===== */
+@media (min-width: 768px) { body.lq .cx-hero { height: calc(900 * var(--u)); min-height: 0; } }
+.lq-site video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 908; object-fit: cover; background: #222; pointer-events: none; }
+
+/* ===== телефон: галерея столбиком — одна картинка на всю ширину экрана, без бокового скролла ===== */
+.lq-gal { overflow-x: clip; }   /* наклонённый лист не расширяет страницу (иначе при щипке появлялось белое поле справа) */
+.lq-col { display: none; }
+@media (max-width: 767px) {
+  .lq-grid { display: none; }
+  .lq-col { display: flex; flex-direction: column; gap: 6px; }
+  .lq-col img { display: block; width: 100%; height: auto; }
+}
+/* телефон: в столбике галереи Liquid без синего экрана «Get the chance to win…» (на компьютере остаётся) */
+@media (max-width: 767px) { body.lq .lq-col img[src*="liquid/g6"] { display: none; } }

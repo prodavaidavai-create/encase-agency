@@ -1,0 +1,38 @@
+/* ENCASE · кейс Айри (макет 1743:11533). Основа — case.css + liquid.css. */
+body.ai .cx-hero { background: #2a0c10; }
+body.ai .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.ai .lq-about h2 { white-space: nowrap; }
+body.ai .lq-about { overflow: hidden; }
+body.ai .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (min-width: 768px) { body.ai .lq-site { left: calc(293 * var(--u)); top: calc(200 * var(--u)); width: calc(1148 * var(--u)); } }
+@media (max-width: 767px) {
+  body.ai .cx-hero-pic img { left: calc(-330 * var(--u)); width: calc(1000 * var(--u)); }
+  body.ai .lq-site { overflow-x: auto; margin-right: -14px; }
+  body.ai .lq-site img { width: 720px; max-width: none; }
+  body.ai .lq-sheet { padding-top: 10px; }
+  body.ai .cx-title { font-size: calc(28 * var(--u)); }
+}
+@media (min-width: 768px) { body.ai .lq-about { height: calc(1190 * var(--u)); } }
+/* телефон: фон градиентом на весь первый экран (как на превью главной), сцена — та же качественная картинка с превью */
+@media (max-width: 767px) {
+  body.ai .cx-hero { background: url("assets/projects/airi-bg.svg") center / 100% 100% no-repeat; }
+  body.ai .cx-hero-pic { height: calc(520 * var(--u)); margin-top: 0; background: url("assets/projects/airi-scene.webp") 50% 100% / 175% auto no-repeat; }
+  body.ai .cx-hero-pic img { display: none; }
+}
+
+/* телефон: все 5 экранов целиком (полный ряд из Фигмы), листаются вбок — как в Stop for Fit */
+@media (max-width: 767px) {
+  body.ai .lq-site { display: flex; padding-right: 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  body.ai .lq-site::-webkit-scrollbar { display: none; }
+  body.ai .lq-site picture { flex: none; }
+  body.ai .lq-site img { display: block; width: 792px; }
+}
+/* телефон: дуга сцены начинается ровно под текстом — верх картинки через 5px от низа описания, дуга не заходит за текст */
+@media (max-width: 767px) {
+  body.ai .cx-hero-pic { margin-top: 5px; background-position: 50% 0; }
+}
+/* телефон: дуга целиком — в сцене достроен срезанный верх ленты и добавлен запас сверху (airi-scene-pad);
+   текст лежит на фоне, лента начинается примерно через 20px под ним и ничем не обрезана */
+@media (max-width: 767px) {
+  body.ai .cx-hero-pic { margin-top: 6px; height: calc(545 * var(--u)); background-image: url("assets/projects/airi-scene-pad.webp?v=1"); background-position: 50% 0; }
+}

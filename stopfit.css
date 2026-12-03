@@ -1,0 +1,38 @@
+/* ENCASE · кейс stop for fit (макет 1768:12009). Основа — case.css + liquid.css. Первый экран тёмный */
+body.sf .cx-hero { background: #0c0c0c; }
+body.sf .cx-hero-pic img { left: 0; top: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+body.sf .lq-about h2 { white-space: nowrap; }
+body.sf .lq-about { overflow: hidden; }
+body.sf .lq-sheet { padding-top: calc(40 * var(--u)); }
+@media (min-width: 768px) {
+  body.sf .lq-about { height: calc(1190 * var(--u)); }
+  body.sf .lq-site { left: calc(293 * var(--u)); top: calc(200 * var(--u)); width: calc(1148 * var(--u)); }
+}
+@media (max-width: 767px) {
+  body.sf .cx-hero-pic img { left: calc(-330 * var(--u)); width: calc(1000 * var(--u)); }
+  body.sf .lq-site { overflow-x: auto; margin-right: -14px; }
+  body.sf .lq-site img { width: 720px; max-width: none; }
+  body.sf .lq-sheet { padding-top: 10px; }
+  body.sf .cx-title { font-size: calc(27 * var(--u)); }
+}
+/* телефон: пока без картинки на первом экране */
+@media (max-width: 767px) { body.sf .cx-hero-pic { display: none; } body.sf .cx-hero { padding-bottom: 48px; } }
+/* телефон: все пять экранов целиком, листаются вбок; последний доходит до отступа 14px справа */
+@media (max-width: 767px) {
+  body.sf .lq-site { display: flex; padding-right: 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  body.sf .lq-site::-webkit-scrollbar { display: none; }
+  body.sf .lq-site picture { flex: none; }
+  body.sf .lq-site img { display: block; width: 792px; }
+}
+/* компьютер: первая строка заголовка «Stop for fit» — чисто белая (слово STOP не уходит в серый) */
+@media (min-width: 768px) { body.sf .cx-title span:first-child { --g: linear-gradient(90deg, #fff, #fff) !important; }   /* inline-стиль перебивал без !important */ }
+/* компьютер: вторая строка «редизайн» тоже чисто белая — конец слова уходил в серый и сливался со светлым фоном */
+@media (min-width: 768px) { body.sf .cx-title span:nth-child(2) { --g: linear-gradient(90deg, #fff, #fff) !important; } }
+/* телефон: на первом экране снова мокап, как на компьютере — телефон на бетонном блоке, крупно и по центру */
+@media (max-width: 767px) {
+  body.sf .cx-hero-pic { display: block; position: relative; inset: auto; height: calc(290 * var(--u)); margin-top: 24px; overflow: hidden; background: #0c0c0c; }
+  body.sf .cx-hero-pic img { position: absolute; left: calc(-128 * var(--u)); top: calc(-110 * var(--u)); width: calc(640 * var(--u)); height: auto; aspect-ratio: 2880 / 1800; object-fit: cover; }
+  body.sf .cx-hero { padding-bottom: 0; }
+}
+/* телефон: заголовок «Фитнес-клуб в одном приложении» помещается в экран (на компьютере остаётся в строку) */
+@media (max-width: 767px) { body.sf .lq-about h2 { white-space: normal; } }
