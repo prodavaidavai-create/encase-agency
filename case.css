@@ -485,3 +485,8 @@ html { overflow-x: hidden; }
 .cx-card { box-shadow: -80px 0 0 0 #fff, -80px 80px 0 0 #fff; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+
+/* переход между кейсами: «Encase Agency» на новой странице стоит ровно там же, где допечаталось на старой.
+   На старой слово по центру закреплённого экрана высотой 100lvh (панель Safari спрятана), а на новой экран
+   открывается с панелью — центр был выше на половину её высоты, и слово подпрыгивало вверх. Считаем от верха так же: 50lvh */
+.cx-pl .cx-pl-word { top: 50vh; top: 50lvh; }
