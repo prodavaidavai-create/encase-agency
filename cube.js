@@ -114,6 +114,7 @@
     SH = hero.clientHeight / S;
     document.documentElement.style.setProperty('--s', S);
     document.documentElement.style.setProperty('--sh', SH + 'px');
+    document.documentElement.classList.toggle('hero-short', !mobile && SH < 702);   // строке доверия негде встать между подзаголовком и AGENCY
     DPR = Math.min(mobile ? 3 : 2, devicePixelRatio || 1);   // на iPhone экран 3x — иначе куб мылится
     canvas.width = Math.round(innerWidth * DPR);
     canvas.height = Math.round(hero.clientHeight * DPR);

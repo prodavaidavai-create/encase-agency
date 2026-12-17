@@ -1303,3 +1303,12 @@ html { scroll-snap-type: none !important; }
 /* плавная смена страниц браузером — как на страницах кейсов (иначе переход кейс → главная прерывался с ошибкой) */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+
+/* строка доверия «50+ проектов…» на десктопе привязана к буквам AGENCY, а не к верху экрана:
+   по макету (900 по высоте) — 521, т.е. на 379 выше низа сцены; на любой высоте окна она так же стоит над «CY».
+   Не выше 406 — иначе наезжает на подзаголовок; если места между подзаголовком и буквами нет (низкое широкое окно),
+   cube.js ставит .hero-short и строка прячется */
+@media (min-width: 768px) {
+  .hero-trust { top: max(406px, calc(var(--sh) - 379px)); }
+  .hero-short .hero-trust { display: none; }
+}
